@@ -108,7 +108,102 @@
 .zoom-effect:hover {
   transform: scale(1.1);
 }
+/* ===== PROJECT CARDS ===== */
 
+#project-section .blog-entry {
+  position: relative;
+  width: 100%;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  border-top: 4px solid #F96D00;
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+#project-section .blog-entry:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 18px 40px rgba(249, 109, 0, 0.25);
+}
+
+#project-section .blog-entry .block-20 {
+  position: relative;
+  display: block;
+  height: 220px;
+  background-size: cover;
+  background-position: center;
+  transition: transform .6s ease;
+}
+
+#project-section .blog-entry:hover .block-20 {
+  transform: scale(1.08);
+}
+
+#project-section .blog-entry .block-20::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, .45), rgba(0, 0, 0, 0) 60%);
+}
+
+#project-section .zoom-effect:hover {
+  transform: none;
+}
+
+#project-section .blog-entry:hover .zoom-effect {
+  transform: scale(1.08);
+}
+
+#project-section .blog-entry .text {
+  float: none !important;
+  width: 100%;
+  padding: 22px 22px 26px;
+  margin-top: 0 !important;
+}
+
+#project-section .blog-entry .heading {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+
+#project-section .blog-entry .heading a {
+  color: #111;
+  transition: color .25s ease;
+}
+
+#project-section .blog-entry:hover .heading a {
+  color: #F96D00;
+}
+
+#project-section .blog-entry p {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #666;
+}
+
+#project-section .blog-entry small {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(249, 109, 0, 0.08);
+  color: #F96D00;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: .3px;
+}
+
+#project-section .row > [class*="col-md-4"] {
+  margin-bottom: 30px;
+}
+
+@media (max-width: 767px) {
+  #project-section .blog-entry .block-20 {
+    height: 190px;
+  }
+}
 
 </style>
 
