@@ -753,6 +753,87 @@
   <script src="js/scrollax.min.js"></script>
   
   <script src="js/main.js"></script>
+	  <script>
+(function () {
+  /* scroll progress + back-to-top */
+  var bar = document.getElementById('scroll-progress');
+  var btn = document.getElementById('back-top');
+  window.addEventListener('scroll', function () {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    btn.classList.toggle('show', window.scrollY > 400);
+  });
+  btn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  /* skill bars fill when visible */
+  var skills = document.querySelector('.skill-mf');
+  if (skills && 'IntersectionObserver' in window) {
+    var fills = skills.querySelectorAll('.progress-bar');
+    fills.forEach(function (b) { b.dataset.w = b.style.width; b.style.width = '0'; });
+    new IntersectionObserver(function (e, o) {
+      if (e[0].isIntersecting) {
+        fills.forEach(function (b) { b.style.width = b.dataset.w; });
+        o.disconnect();
+      }
+    }, { threshold: 0.3 }).observe(skills);
+  }
+
+  /* endless tech strip */
+  var track = document.getElementById('tech-track');
+  if (track) track.innerHTML += track.innerHTML;
+
+  /* project grid + filter buttons */
+  var sec = document.getElementById('project-section');
+  var cols = Array.prototype.filter.call(sec.querySelectorAll('.col-md-4'), function (c) {
+    return c.querySelector('.blog-entry');
+  });
+  if (cols.length) {
+    var firstRow = cols[0].parentNode;
+    var grid = document.createElement('div');
+    grid.className = 'row project-grid justify-content-center';
+    firstRow.parentNode.insertBefore(grid, firstRow);
+
+    var rules = [['aiops','dl'], ['e-kyc','cv,dl'], ['book','ml'], ['whatsapp','nlp,analytics'],
+                 ['resume','nlp,ml'], ['churn','ml,analytics'], ['plant','cv,dl'],
+                 ['sentiment','nlp,dl'], ['fraud','ml,analytics']];
+    cols.forEach(function (c) {
+      var t = c.querySelector('.heading').textContent.toLowerCase();
+      rules.forEach(function (r) { if (t.indexOf(r[0]) > -1) c.dataset.cats = r[1]; });
+      grid.appendChild(c);
+    });
+    Array.prototype.forEach.call(sec.querySelectorAll('.container > .row'), function (r) {
+      if (r !== grid && !r.querySelector('.blog-entry, .heading-section')) r.remove();
+    });
+
+    var labels = { all: 'All', ml: 'Machine Learning', dl: 'Deep Learning', nlp: 'NLP',
+                   cv: 'Computer Vision', analytics: 'Data Analytics' };
+    var fbar = document.createElement('div');
+    fbar.className = 'project-filters';
+    Object.keys(labels).forEach(function (k) {
+      var b = document.createElement('button');
+      b.textContent = labels[k]; b.dataset.f = k;
+      if (k === 'all') b.className = 'active';
+      fbar.appendChild(b);
+    });
+    grid.parentNode.insertBefore(fbar, grid);
+    fbar.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      fbar.querySelectorAll('button').forEach(function (x) { x.classList.remove('active'); });
+      b.classList.add('active');
+      cols.forEach(function (c) {
+        var show = b.dataset.f === 'all' || (c.dataset.cats || '').split(',').indexOf(b.dataset.f) > -1;
+        c.classList.toggle('is-hidden', !show);
+        if (show) {
+          c.style.opacity = 1; c.style.visibility = 'visible';
+          c.classList.remove('pop-in'); void c.offsetWidth; c.classList.add('pop-in');
+        }
+      });
+    });
+  }
+  window.addEventListener('load', function () { if (window.Waypoint) Waypoint.refreshAll(); });
+})();
+</script>
+ 
     
   </body>
 </html>
