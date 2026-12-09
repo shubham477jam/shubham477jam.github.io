@@ -259,12 +259,25 @@
   box-shadow: 0 8px 20px rgba(249,109,0,.35); }
 #project-section .project-grid .is-hidden { display: none !important; }
 .project-grid .pop-in { animation: popIn .5s ease both; }
-@keyframes popIn { from { opacity: 0; transform: translateY(30px) scale(.95); } to #home-section { position: relative; }      /* hero becomes the canvas's container */
-#particles { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+@keyframes popIn { from { opacity: 0; transform: translateY(30px) scale(.95); } to { opacity: 1; transform: none; } }
 
-html { scroll-behavior: smooth; }          /* smooth jump when clicking nav links */
-::selection { background: #F96D00; color: #fff; }   /* orange text highlight */{ opacity: 1; transform: none; } }
-
+html { scroll-behavior: smooth; }                    /* smooth scroll when clicking nav links */
+::selection { background: #F96D00; color: #fff; }    /* orange text highlight */  /* orange text highlight */{ opacity: 1; transform: none; } }
+/* ===== "MORE PROJECTS ON GITHUB" BACKGROUND ===== */
+.ftco-hireme {
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(249,109,0,.35), transparent 45%),   /* orange glow, left */
+    radial-gradient(circle at 80% 70%, rgba(255,77,109,.25), transparent 45%),  /* pink glow, right */
+    radial-gradient(rgba(255,255,255,.14) 1px, transparent 1px),                /* tiny dot grid */
+    linear-gradient(135deg, #0b0b0f, #1a1020 50%, #0b0b0f) !important;          /* dark base */
+  background-size: auto, auto, 28px 28px, auto !important;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat !important;
+  animation: dotsDrift 10s linear infinite;
+}
+@keyframes dotsDrift {
+  from { background-position: 0 0, 0 0, 0 0, 0 0; }
+  to   { background-position: 0 0, 0 0, 28px 28px, 0 0; }
+}
 </style>
 
 
