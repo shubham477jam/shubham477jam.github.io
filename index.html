@@ -4,7 +4,8 @@
     <title>Shubham Dhakar Portfolio</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    
+    <meta name="description" content="Shubham Dhakar, M.Sc. Mathematics &amp; Computing student at IIT (ISM) Dhanbad. Data analytics and machine learning projects.">
+	<meta name="theme-color" content="#F96D00">   <!-- orange browser bar on phones -->
     <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900" rel="stylesheet">
 
     <link rel="stylesheet" href="css/open-iconic-bootstrap.min.css">
@@ -258,7 +259,12 @@
   box-shadow: 0 8px 20px rgba(249,109,0,.35); }
 #project-section .project-grid .is-hidden { display: none !important; }
 .project-grid .pop-in { animation: popIn .5s ease both; }
-@keyframes popIn { from { opacity: 0; transform: translateY(30px) scale(.95); } to { opacity: 1; transform: none; } }
+@keyframes popIn { from { opacity: 0; transform: translateY(30px) scale(.95); } to #home-section { position: relative; }      /* hero becomes the canvas's container */
+#particles { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+
+html { scroll-behavior: smooth; }          /* smooth jump when clicking nav links */
+::selection { background: #F96D00; color: #fff; }   /* orange text highlight */{ opacity: 1; transform: none; } }
+
 </style>
 
 
@@ -286,6 +292,7 @@
 	    </div>
 	  </nav>
 	  <section id="home-section" class="hero">
+		  <canvas id="particles"></canvas>
 		  <div class="home-slider  owl-carousel">
 	       <div class="slider-item ">
 	      	<div class="overlay"></div>
@@ -341,7 +348,7 @@
 			            <h2> Data Analyst | Machine Learning Enthusiast </h2>
 						<!-- <h2 class="d-flex" style="margin-bottom: 0">With over 5 years of experience</h2> -->
 						<!-- <br> -->
-			            <p><a href="https://www.linkedin.com/in/shubham-dhakar-392bb7313/" class="btn btn-primary py-3 px-4/">Linkedin</a> 
+			            <p><a href="https://www.linkedin.com/in/shubham-dhakar-392bb7313/" class="btn btn-primary py-3 px-4">Linkedin</a> 
 							<a href="https://github.com/shubham477jam" class="btn btn-white btn-outline-white py-3 px-4">My works</a></p>
 		            </div>
 		          </div>
