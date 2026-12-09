@@ -903,118 +903,118 @@
 	</script>
  	<script>
 /* ========== 1) HERO PARTICLES ========== */
-(function () {
-  var canvas = document.getElementById('particles');
-  if (!canvas) return;
-  var ctx = canvas.getContext('2d');
-  var hero = document.getElementById('home-section');
-  var dots = [];
-  var mouse = { x: null, y: null };
-  var COLORS = ['#F96D00', '#ffbd39', '#ff4d6d', '#ffffff']; // same palette as your site
+	(function () {
+  	var canvas = document.getElementById('particles');
+  	if (!canvas) return;
+  	var ctx = canvas.getContext('2d');
+  	var hero = document.getElementById('home-section');
+  	var dots = [];
+  	var mouse = { x: null, y: null };
+  	var COLORS = ['#F96D00', '#ffbd39', '#ff4d6d', '#ffffff']; // same palette as your site
 
   // Size the canvas to the hero and create the dots
-  function setup() {
-    canvas.width = canvas.offsetWidth;
-    canvas.height = canvas.offsetHeight;
-    var count = Math.min(90, Math.floor(canvas.width * canvas.height / 14000)); // fewer dots on phones
-    dots = [];
-    for (var i = 0; i < count; i++) {
-      dots.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.6,      // horizontal speed
-        vy: (Math.random() - 0.5) * 0.6,      // vertical speed
-        r: Math.random() * 2 + 1,             // dot size
-        color: COLORS[i % COLORS.length]
-      });
-    }
-  }
+  	function setup() {
+    	canvas.width = canvas.offsetWidth;
+    	canvas.height = canvas.offsetHeight;
+    	var count = Math.min(90, Math.floor(canvas.width * canvas.height / 14000)); // fewer dots on phones
+    	dots = [];
+    	for (var i = 0; i < count; i++) {
+      	dots.push({
+        	x: Math.random() * canvas.width,
+        	y: Math.random() * canvas.height,
+        	vx: (Math.random() - 0.5) * 0.6,      // horizontal speed
+        	vy: (Math.random() - 0.5) * 0.6,      // vertical speed
+        	r: Math.random() * 2 + 1,             // dot size
+        	color: COLORS[i % COLORS.length]
+      	});
+    	}
+  	}
 
   // Track the mouse inside the hero
-  hero.addEventListener('mousemove', function (e) {
-    var box = canvas.getBoundingClientRect();
-    mouse.x = e.clientX - box.left;
-    mouse.y = e.clientY - box.top;
-  });
-  hero.addEventListener('mouseleave', function () { mouse.x = mouse.y = null; });
-  window.addEventListener('resize', setup);
+  	hero.addEventListener('mousemove', function (e) {
+    	var box = canvas.getBoundingClientRect();
+    	mouse.x = e.clientX - box.left;
+    	mouse.y = e.clientY - box.top;
+  	});
+  	hero.addEventListener('mouseleave', function () { mouse.x = mouse.y = null; });
+  	window.addEventListener('resize', setup);
 
   // One animation frame
-  function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  	function draw() {
+    	ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    for (var i = 0; i < dots.length; i++) {
-      var d = dots[i];
-      d.x += d.vx;
-      d.y += d.vy;
-      if (d.x < 0 || d.x > canvas.width)  d.vx *= -1;   // bounce off the edges
-      if (d.y < 0 || d.y > canvas.height) d.vy *= -1;
+    	for (var i = 0; i < dots.length; i++) {
+      	var d = dots[i];
+      	d.x += d.vx;
+      	d.y += d.vy;
+      	if (d.x < 0 || d.x > canvas.width)  d.vx *= -1;   // bounce off the edges
+      	if (d.y < 0 || d.y > canvas.height) d.vy *= -1;
 
       // Push dots away from the mouse
-      if (mouse.x !== null) {
-        var dx = d.x - mouse.x, dy = d.y - mouse.y;
-        var dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 120) { d.x += dx / dist * 2; d.y += dy / dist * 2; }
-      }
+      	if (mouse.x !== null) {
+        	var dx = d.x - mouse.x, dy = d.y - mouse.y;
+        	var dist = Math.sqrt(dx * dx + dy * dy);
+        	if (dist < 120) { d.x += dx / dist * 2; d.y += dy / dist * 2; }
+      	}
 
       // Draw the dot
-      ctx.beginPath();
-      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-      ctx.fillStyle = d.color;
-      ctx.fill();
+      	ctx.beginPath();
+      	ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      	ctx.fillStyle = d.color;
+      	ctx.fill();
 
       // Draw a faint line to nearby dots
-      for (var j = i + 1; j < dots.length; j++) {
-        var ex = d.x - dots[j].x, ey = d.y - dots[j].y;
-        var gap = Math.sqrt(ex * ex + ey * ey);
-        if (gap < 110) {
-          ctx.strokeStyle = 'rgba(249,109,0,' + (1 - gap / 110) * 0.35 + ')';
-          ctx.lineWidth = 0.6;
-          ctx.beginPath();
-          ctx.moveTo(d.x, d.y);
-          ctx.lineTo(dots[j].x, dots[j].y);
-          ctx.stroke();
-        }
-      }
-    }
-    requestAnimationFrame(draw);
-  }
+      	for (var j = i + 1; j < dots.length; j++) {
+        	var ex = d.x - dots[j].x, ey = d.y - dots[j].y;
+        	var gap = Math.sqrt(ex * ex + ey * ey);
+        	if (gap < 110) {
+          	ctx.strokeStyle = 'rgba(249,109,0,' + (1 - gap / 110) * 0.35 + ')';
+          	ctx.lineWidth = 0.6;
+          	ctx.beginPath();
+          	ctx.moveTo(d.x, d.y);
+          	ctx.lineTo(dots[j].x, dots[j].y);
+          	ctx.stroke();
+        	}
+      	}
+    	}
+    	requestAnimationFrame(draw);
+  	}
 
-  setup();
-  draw();
-})();
+  	setup();
+  	draw();
+	})();
 
 /* ========== 2) SCRAMBLE TEXT ON SECTION TITLES ========== */
-(function () {
-  var CHARS = '!<>-_\\/[]{}=+*^?#01';
+	(function () {
+  	var CHARS = '!<>-_\\/[]{}=+*^?#01';
 
   // Replaces letters with random symbols, then settles left to right
-  function scramble(el) {
-    var finalText = el.textContent;
-    var frame = 0, total = 30;
-    var timer = setInterval(function () {
-      var out = '';
-      for (var i = 0; i < finalText.length; i++) {
-        if (finalText[i] === ' ') { out += ' '; continue; }
-        out += (i < finalText.length * frame / total)
-          ? finalText[i]                                         // already settled
-          : CHARS[Math.floor(Math.random() * CHARS.length)];     // still random
-      }
-      el.textContent = out;
-      if (++frame > total) { el.textContent = finalText; clearInterval(timer); }
-    }, 30);
-  }
+  	function scramble(el) {
+    	var finalText = el.textContent;
+    	var frame = 0, total = 30;
+    	var timer = setInterval(function () {
+      	var out = '';
+      	for (var i = 0; i < finalText.length; i++) {
+        	if (finalText[i] === ' ') { out += ' '; continue; }
+        	out += (i < finalText.length * frame / total)
+          	? finalText[i]                                         // already settled
+          	: CHARS[Math.floor(Math.random() * CHARS.length)];     // still random
+      	}
+      	el.textContent = out;
+      	if (++frame > total) { el.textContent = finalText; clearInterval(timer); }
+    	}, 30);
+  	}
 
   // Run once when the title scrolls into view
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { scramble(e.target); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.6 });
+  	var io = new IntersectionObserver(function (entries) {
+    	entries.forEach(function (e) {
+      	if (e.isIntersecting) { scramble(e.target); io.unobserve(e.target); }
+    	});
+  	}, { threshold: 0.6 });
 
-  document.querySelectorAll('.heading-section h2.mb-4').forEach(function (h) { io.observe(h); });
-})();
-</script>
+  	document.querySelectorAll('.heading-section h2.mb-4').forEach(function (h) { io.observe(h); });
+	})();
+	</script>
     
   </body>
 </html>
